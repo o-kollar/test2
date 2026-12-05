@@ -64,26 +64,22 @@ nav a:hover{color:#fff;border-color:var(--accent)}
 .btn.primary:hover{background:var(--accent-d);border-color:var(--accent-d)}
 .btn.ghost{background:none;color:#fff;border-color:#59636d}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:64px;border:1px solid #2f3943;background:rgba(255,255,255,.03)}
-.stat{padding:20px 22px;border-left:4px solid var(--accent)}
-.stat b{display:block;color:#fff;font-size:1rem;margin-bottom:4px}
-.stat span{color:#9aa5b0;font-size:.88rem}
 
 /* cards */
 .alt{background:var(--bg2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ink);padding:26px;transition:.2s;position:relative}
-.card:hover{border-top-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 28px rgba(18,22,26,.12)}
-.ico{width:48px;height:48px;background:var(--ink);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--ink);padding:26px 26px 30px;transition:.25s;position:relative;overflow:hidden;min-height:190px}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 100%,rgba(255,196,0,.40),rgba(255,196,0,.10) 45%,transparent 72%);z-index:0;transition:opacity .3s}
+.card>*{position:relative;z-index:1}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(18,22,26,.16);border-top-color:var(--accent)}
+.grid{counter-reset:svc}
+.grid .card::after{counter-increment:svc;content:"0" counter(svc);position:absolute;right:16px;top:12px;font-family:var(--mono);font-weight:800;font-size:1.1rem;line-height:1;color:rgba(18,22,26,.35);z-index:1}
+.card>.ico{position:absolute;right:-16px;bottom:-16px;width:150px;height:150px;margin:0;opacity:.6;z-index:0;pointer-events:none;transition:.35s}
+.ico svg{width:100%;height:100%;fill:none;stroke:url(#yg);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.card:hover>.ico{opacity:1;transform:translate(-8px,-8px) rotate(-5deg) scale(1.06)}
 .card h3{font-size:1.08rem;margin-bottom:6px}
 .card p{color:var(--muted);font-size:.94rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.checks{list-style:none;display:grid;gap:0;border:1px solid var(--line);background:var(--panel)}
-.checks li{padding:16px 18px 16px 52px;position:relative;color:var(--muted);border-bottom:1px solid var(--line);font-size:.95rem}
-.checks li:last-child{border-bottom:0}
-.checks li::before{content:"";position:absolute;left:16px;top:19px;width:22px;height:22px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312161a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
-.checks b{color:var(--ink)}
 
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
@@ -92,6 +88,21 @@ nav a:hover{color:#fff;border-color:var(--accent)}
   linear-gradient(90deg,rgba(18,22,26,.06) 1px,transparent 1px) 0 0/24px 24px,#fff;position:relative}
 .ph::before{content:"";position:absolute;left:0;top:0;width:44px;height:6px;background:var(--accent)}
 .gallery img{aspect-ratio:4/3;object-fit:cover;width:100%;border-bottom:4px solid var(--accent)}
+
+/* carousel */
+.carousel{position:relative;--per:3;--gap:16px}
+.car-viewport{overflow:hidden;touch-action:pan-y;cursor:grab}
+.car-viewport.drag{cursor:grabbing}
+.car-track{display:flex;gap:var(--gap);transition:transform .45s ease;will-change:transform}
+.car-slide{flex:0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));min-width:0}
+.car-slide img{aspect-ratio:4/3;object-fit:cover;width:100%;border-bottom:4px solid var(--accent);pointer-events:none;user-select:none}
+.car-btn{position:absolute;top:calc(50% - 30px);width:46px;height:46px;background:var(--ink);color:var(--accent);border:0;font-size:1.3rem;font-weight:800;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center}
+.car-btn:hover{background:var(--accent);color:var(--ink)}
+.car-btn.prev{left:-14px}.car-btn.next{right:-14px}
+.car-dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.car-dots button{width:26px;height:6px;border:0;background:#b9beb6;cursor:pointer;padding:0}
+.car-dots button.on{background:var(--accent-d)}
+@media(max-width:600px){.car-btn.prev{left:-8px}.car-btn.next{right:-8px}}
 
 /* forms */
 form{display:grid;gap:14px}
@@ -148,6 +159,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;b
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="yg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#e09a00"/></linearGradient></defs></svg>
 
 <header>
   <div class="container nav">
@@ -187,31 +199,18 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;b
       <a class="btn primary" href="#contact" data-i18n="hero_cta1"></a>
       <a class="btn ghost" href="#careers" data-i18n="hero_cta2"></a>
     </div>
-    <div class="stats">
-      <div class="stat"><b data-i18n="s1_t"></b><span data-i18n="s1_d"></span></div>
-      <div class="stat"><b data-i18n="s2_t"></b><span data-i18n="s2_d"></span></div>
-      <div class="stat"><b data-i18n="s3_t"></b><span data-i18n="s3_d"></span></div>
-      <div class="stat"><b data-i18n="s4_t"></b><span data-i18n="s4_d"></span></div>
-    </div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about" class="alt">
-  <div class="container two">
-    <div>
+  <div class="container">
+    <div style="max-width:820px">
       <p class="eyebrow" data-i18n="nav_about"></p>
       <h2 data-i18n="about_title"></h2>
       <p class="lead" data-i18n="about_text"></p>
       <p style="color:var(--muted)" data-i18n="about_text2"></p>
     </div>
-    <ul class="checks">
-      <li><b data-i18n="w1_t"></b> – <span data-i18n="w1_d"></span></li>
-      <li><b data-i18n="w2_t"></b> – <span data-i18n="w2_d"></span></li>
-      <li><b data-i18n="w3_t"></b> – <span data-i18n="w3_d"></span></li>
-      <li><b data-i18n="w4_t"></b> – <span data-i18n="w4_d"></span></li>
-      <li><b data-i18n="w5_t"></b> – <span data-i18n="w5_d"></span></li>
-    </ul>
   </div>
 </section>
 
@@ -240,7 +239,12 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;b
     <p class="eyebrow" data-i18n="nav_refs"></p>
     <h2 data-i18n="ref_title"></h2>
     <p class="lead" data-i18n="ref_lead"></p>
-    <div class="gallery" id="gallery"></div>
+    <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel">
+      <div class="car-viewport" id="carViewport"><div class="car-track" id="carTrack"></div></div>
+      <button class="car-btn prev" id="carPrev" type="button">&#10094;</button>
+      <button class="car-btn next" id="carNext" type="button">&#10095;</button>
+      <div class="car-dots" id="carDots"></div>
+    </div>
   </div>
 </section>
 
@@ -395,18 +399,9 @@ hero_eyebrow:"Elektromontage · Elektroinstallation · Deutschland",
 hero_title:"Ihr verlässlicher Partner für <em>Elektromontage</em> auf deutschen Baustellen",
 hero_text:"Wir stellen qualifizierte, eigenständig arbeitende Montageteams mit eigener fachlicher Leitung – für Gewerbe-, Industrie-, Verwaltungs- und öffentliche Bauten sowie den Modulbau.",
 hero_cta1:"Projekt anfragen",hero_cta2:"Jetzt bewerben",
-s1_t:"Geschäftsführer vor Ort",s1_d:"Persönlich auf den Baustellen präsent",
-s2_t:"Eigenständige Teams",s2_d:"Mit eigener Leitung und Organisation",
-s3_t:"Deutsche Standards",s3_d:"Normen- und Sprachkenntnis",
-s4_t:"Lückenlose Dokumentation",s4_d:"Transparent und nachvollziehbar",
 about_title:"Ausführende Elektrofirma – keine Personalagentur",
 about_text:"ESTK Technik s.r.o. ist spezialisiert auf die Realisierung von Elektroinstallationen und fachgerechte Elektromontageleistungen, vor allem auf dem deutschen Markt. Wir betreuen Projekte von der Vorbereitung bis zur Fertigstellung.",
 about_text2:"Unser Ziel ist der Aufbau langfristiger Geschäftspartnerschaften, die auf Vertrauen, Zuverlässigkeit und Verantwortung beruhen – nicht auf möglichst vielen kurzfristigen Aufträgen.",
-w1_t:"Persönliche Präsenz",w1_d:"Der Geschäftsführer ist regelmäßig auf der Baustelle, steuert Abläufe, kontrolliert die Qualität und kommuniziert direkt mit Ihnen.",
-w2_t:"Keine reine Arbeitskräfte-Vermittlung",w2_d:"Eingespielte, selbstständige Montageteams mit eigener fachlicher Führung.",
-w3_t:"Erfahrung in Großprojekten",w3_d:"Praxis aus umfangreichen Projekten in Deutschland, Kenntnis der deutschen technischen Standards.",
-w4_t:"Direkte Kommunikation auf Deutsch",w4_d:"Kurze Wege, klare Absprachen, schnelle Reaktion.",
-w5_t:"Präzision & Termintreue",w5_d:"Hohe Ausführungsqualität, eingehaltene Termine und konsequente Dokumentation.",
 serv_title:"Unsere Leistungen",serv_lead:"Komplette Elektromontage für Gewerbe, Industrie, Verwaltung, öffentliche Gebäude und modulare Bauweise.",
 sv1_t:"Starkstrominstallation",sv1_d:"Energieverteilung, Zuleitungen und Installation nach geltenden Normen.",
 sv2_t:"Schwachstrom & Verkabelung",sv2_d:"Strukturierte Verkabelung und Installation von Kommunikationstechnik.",
@@ -417,7 +412,7 @@ sv6_t:"Datennetzwerke",sv6_d:"Aufbau und Installation von Datennetzen.",
 sv7_t:"KNX-Gebäudeautomation",sv7_d:"Intelligente Gebäudesysteme mit KNX.",
 sv8_t:"Brandmelde- & Sicherheitstechnik",sv8_d:"Installation von Brandmelde- und Sicherungssystemen.",
 ref_title:"Referenzen & Projekte",ref_lead:"Einblicke in unsere realisierten Projekte. Fotos und Referenzen werden laufend ergänzt.",
-ph:"Projektfoto folgt",
+ph:"Projektfoto folgt",car_prev:"Zurück",car_next:"Weiter",
 cert_eyebrow:"Qualität",cert_title:"Zertifikate & Befugnisse",
 cert_text:"Hier führen wir unsere Zertifikate, Qualifikationen und Befugnisse auf. (Inhalt wird mit den tatsächlichen Nachweisen ergänzt.)",
 doc_title:"Firmenbooklet",doc_text:"Unsere Firmenpräsentation als PDF zum Herunterladen.",doc_btn:"Booklet herunterladen",
@@ -445,18 +440,9 @@ hero_eyebrow:"Elektromontáže · Elektroinštalácie · Nemecko",
 hero_title:"Váš spoľahlivý partner pre <em>elektromontáže</em> na nemeckých stavbách",
 hero_text:"Poskytujeme kvalifikované, samostatne fungujúce montážne tímy s vlastným odborným vedením – pre komerčné, priemyselné, administratívne a verejné objekty vrátane modulárnej výstavby.",
 hero_cta1:"Dopyt na projekt",hero_cta2:"Pracovné ponuky",
-s1_t:"Konateľ priamo na stavbe",s1_d:"Osobná prítomnosť na projektoch",
-s2_t:"Samostatné tímy",s2_d:"S vlastným vedením a organizáciou",
-s3_t:"Nemecké štandardy",s3_d:"Znalosť noriem a jazyka",
-s4_t:"Dôsledná dokumentácia",s4_d:"Transparentne a dohľadateľne",
 about_title:"Realizačná elektro firma – nie personálna agentúra",
 about_text:"ESTK Technik s. r. o. sa špecializuje na realizáciu elektroinštalácií a poskytovanie odborných elektromontážnych služieb, predovšetkým na nemeckom trhu. Sprevádzame projekty od prípravy až po dokončenie.",
 about_text2:"Naším cieľom je budovanie dlhodobých obchodných partnerstiev založených na dôvere, spoľahlivosti a zodpovednosti – nie získavanie čo najväčšieho množstva krátkodobých zákaziek.",
-w1_t:"Osobná angažovanosť",w1_d:"Konateľ je pravidelne na stavbách, organizuje práce, kontroluje kvalitu a komunikuje priamo s partnermi.",
-w2_t:"Nie sprostredkovateľ pracovnej sily",w2_d:"Stabilné, zohraté a samostatné tímy s vlastným odborným vedením.",
-w3_t:"Skúsenosti s rozsiahlymi projektmi",w3_d:"Prax z veľkých projektov v Nemecku a znalosť nemeckých technických štandardov.",
-w4_t:"Priama komunikácia v nemčine",w4_d:"Krátke cesty, jasné dohody, rýchla reakcia.",
-w5_t:"Precíznosť a dodržiavanie termínov",w5_d:"Kvalitné vykonanie, dodržané termíny a dôsledná dokumentácia.",
 serv_title:"Naše služby",serv_lead:"Kompletné elektromontáže pre komerčné, priemyselné, administratívne a verejné objekty a modulárnu výstavbu.",
 sv1_t:"Silnoprúdové inštalácie",sv1_d:"Rozvody energie, prívody a inštalácie podľa platných noriem.",
 sv2_t:"Slaboprúd a kabeláž",sv2_d:"Štruktúrovaná kabeláž a inštalácia komunikačných systémov.",
@@ -467,7 +453,7 @@ sv6_t:"Dátové siete",sv6_d:"Budovanie a inštalácia dátových sietí.",
 sv7_t:"Inteligentné systémy KNX",sv7_d:"Inteligentné riadenie budov pomocou KNX.",
 sv8_t:"Požiarne a zabezpečovacie systémy",sv8_d:"Inštalácia požiarnych a zabezpečovacích systémov.",
 ref_title:"Referencie a realizované projekty",ref_lead:"Ukážky našich realizácií. Fotografie a referencie priebežne dopĺňame.",
-ph:"Fotografia projektu pripravujeme",
+ph:"Fotografia projektu pripravujeme",car_prev:"Späť",car_next:"Ďalej",
 cert_eyebrow:"Kvalita",cert_title:"Certifikáty a oprávnenia",
 cert_text:"Tu uvedieme naše certifikáty, kvalifikácie a oprávnenia. (Obsah sa doplní podľa skutočných dokladov.)",
 doc_title:"Firemný booklet",doc_text:"Našu firemnú prezentáciu si môžete stiahnuť vo formáte PDF.",doc_btn:"Stiahnuť booklet",
@@ -495,18 +481,9 @@ hero_eyebrow:"Electrical assembly · Installation · Germany",
 hero_title:"Your reliable partner for <em>electrical installation</em> on German construction sites",
 hero_text:"We provide qualified, self-managed installation teams with their own technical leadership – for commercial, industrial, administrative and public buildings, including modular construction.",
 hero_cta1:"Request a project",hero_cta2:"Apply now",
-s1_t:"Managing director on site",s1_d:"Personally present on projects",
-s2_t:"Self-managed teams",s2_d:"Own leadership and organisation",
-s3_t:"German standards",s3_d:"Knowledge of norms and language",
-s4_t:"Thorough documentation",s4_d:"Transparent and traceable",
 about_title:"An executing electrical contractor – not a staffing agency",
 about_text:"ESTK Technik s.r.o. specialises in electrical installations and professional electrical assembly services, primarily on the German market. We support projects from preparation through completion.",
 about_text2:"Our goal is to build long-term business partnerships based on trust, reliability and responsibility – not to collect as many short-term orders as possible.",
-w1_t:"Personal involvement",w1_d:"Our managing director is regularly on site, organises the work, checks quality and communicates directly with partners.",
-w2_t:"Not just a labour broker",w2_d:"Stable, well-rehearsed, independent teams with their own technical leadership.",
-w3_t:"Experience in large projects",w3_d:"Hands-on experience from major projects in Germany and knowledge of German technical standards.",
-w4_t:"Direct communication in German",w4_d:"Short paths, clear agreements, fast response.",
-w5_t:"Precision & punctuality",w5_d:"High-quality execution, met deadlines and consistent documentation.",
 serv_title:"Our services",serv_lead:"Complete electrical installation for commercial, industrial, administrative and public buildings and modular construction.",
 sv1_t:"Power installations",sv1_d:"Power distribution, supply lines and installation to current standards.",
 sv2_t:"Low-voltage & cabling",sv2_d:"Structured cabling and communication systems installation.",
@@ -517,7 +494,7 @@ sv6_t:"Data networks",sv6_d:"Building and installing data networks.",
 sv7_t:"KNX smart building",sv7_d:"Intelligent building control with KNX.",
 sv8_t:"Fire & security systems",sv8_d:"Installation of fire alarm and security systems.",
 ref_title:"References & projects",ref_lead:"A look at our completed projects. Photos and references are added continuously.",
-ph:"Project photo coming soon",
+ph:"Project photo coming soon",car_prev:"Previous",car_next:"Next",
 cert_eyebrow:"Quality",cert_title:"Certificates & qualifications",
 cert_text:"Our certificates, qualifications and authorisations will be listed here. (Content to be added from the actual documents.)",
 doc_title:"Company booklet",doc_text:"Download our company presentation as a PDF.",doc_btn:"Download booklet",
@@ -556,22 +533,63 @@ function setLang(l){
   renderGallery(); renderJobs(); renderSocial();
 }
 
+let carIdx=0;
+function perView(){const w=window.innerWidth;return w>=980?3:w>=600?2:1}
 function renderGallery(){
-  const g=$("#gallery"); g.innerHTML="";
-  if(CONFIG.gallery.length){
-    CONFIG.gallery.forEach(p=>{const i=document.createElement("img");i.src=p.src;i.alt=p.alt||"";i.loading="lazy";g.appendChild(i)});
-  } else {
-    for(let i=0;i<6;i++){const d=document.createElement("div");d.className="ph";d.textContent=T[lang].ph;g.appendChild(d)}
+  const track=$("#carTrack"); track.innerHTML="";
+  const items=CONFIG.gallery.length?CONFIG.gallery:Array.from({length:6},()=>null);
+  items.forEach(p=>{
+    const sl=document.createElement("div");sl.className="car-slide";
+    if(p){const i=document.createElement("img");i.src=p.src;i.alt=p.alt||"";i.loading="lazy";i.draggable=false;sl.appendChild(i)}
+    else{const d=document.createElement("div");d.className="ph";d.textContent=T[lang].ph;sl.appendChild(d)}
+    track.appendChild(sl);
+  });
+  updateCarousel();
+}
+function updateCarousel(){
+  const car=$("#carousel"),track=$("#carTrack"),n=track.children.length,per=perView();
+  car.style.setProperty("--per",per);
+  const max=Math.max(0,n-per);
+  carIdx=Math.min(Math.max(carIdx,0),max);
+  const first=track.children[0];
+  if(first){const step=first.getBoundingClientRect().width+16;track.style.transform=`translateX(${-carIdx*step}px)`}
+  const hide=max===0;
+  $("#carPrev").style.display=$("#carNext").style.display=hide?"none":"flex";
+  $("#carPrev").setAttribute("aria-label",T[lang].car_prev);
+  $("#carNext").setAttribute("aria-label",T[lang].car_next);
+  const dots=$("#carDots"); dots.innerHTML="";
+  if(!hide) for(let i=0;i<=max;i++){
+    const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",(i+1)+"/"+(max+1));
+    if(i===carIdx)b.className="on";
+    b.addEventListener("click",()=>{carIdx=i;updateCarousel()});
+    dots.appendChild(b);
   }
 }
+function carMove(dir){
+  const max=Math.max(0,$("#carTrack").children.length-perView());
+  carIdx+=dir;
+  if(carIdx>max)carIdx=0; else if(carIdx<0)carIdx=max;
+  updateCarousel();
+}
+(function(){
+  $("#carPrev").addEventListener("click",()=>carMove(-1));
+  $("#carNext").addEventListener("click",()=>carMove(1));
+  $("#carousel").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")carMove(-1);if(e.key==="ArrowRight")carMove(1)});
+  const vp=$("#carViewport");let x0=null;
+  vp.addEventListener("pointerdown",e=>{x0=e.clientX;vp.classList.add("drag")});
+  const end=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;vp.classList.remove("drag");if(Math.abs(dx)>40)carMove(dx<0?1:-1)};
+  vp.addEventListener("pointerup",end);
+  vp.addEventListener("pointerleave",end);
+  vp.addEventListener("pointercancel",()=>{x0=null;vp.classList.remove("drag")});
+  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(updateCarousel,120)});
+})();
 function renderJobs(){
   const box=$("#jobs"); box.innerHTML="";
   CONFIG.jobs.forEach(j=>{
     const d=document.createElement("div");d.className="job";
-    d.innerHTML=`<div><h3></h3><p></p></div><span class="tag"></span>`;
+    d.innerHTML=`<div><h3></h3><p></p></div>`;
     $("h3",d).textContent=j.title[lang];
     $("p",d).textContent=j.place[lang];
-    $(".tag",d).textContent="ESTK";
     box.appendChild(d);
   });
 }
