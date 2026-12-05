@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESTK Technik s.r.o. – Elektromontage & Elektroinstallation</title>
+<meta name="description" content="ESTK Technik s.r.o. – qualifizierte, eigenständige Elektromontageteams für Gewerbe-, Industrie- und Modulbau in Deutschland.">
+<style>
+:root{
+  --bg:#f3f4f1; --bg2:#e8eae5; --panel:#ffffff; --line:#d3d7d0;
+  --ink:#12161a; --ink2:#1c2228; --text:#12161a; --muted:#59626b;
+  --accent:#ffc400; --accent-d:#e0a900; --blue:#0b5fff;
+  --max:1160px; --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.container{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:14px;font-weight:800}
+.lead{color:var(--muted);max-width:720px;margin-bottom:40px}
+main{counter-reset:sec}
+.eyebrow{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;color:var(--ink);display:inline-block;border-bottom:3px solid var(--accent);padding-bottom:4px}
+.eyebrow::before{counter-increment:sec;content:"0" counter(sec) " / ";color:var(--muted)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:repeating-linear-gradient(-45deg,var(--accent) 0 12px,var(--ink) 12px 24px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none;letter-spacing:.08em;color:#fff}
+.logo::before{content:"";width:30px;height:30px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2312161a'%3E%3Cpath d='M13.5 2 5 13.5h6L10 22l9-12h-6z'/%3E%3C/svg%3E") center/18px no-repeat;display:block}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:24px;list-style:none}
+nav a{text-decoration:none;color:#b7c0c9;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{color:#fff;border-color:var(--accent)}
+.lang{display:flex;gap:0}
+.lang button{background:none;border:1px solid #3a444e;color:#b7c0c9;padding:5px 10px;cursor:pointer;font-weight:700;font-size:.75rem;font-family:var(--mono);margin-left:-1px}
+.lang button.active{background:var(--accent);border-color:var(--accent);color:var(--ink);position:relative}
+.burger{display:none;background:none;border:1px solid #3a444e;color:#fff;padding:6px 10px;font-size:1.1rem;cursor:pointer}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:130px 0 100px;background:
+  linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/40px 40px,
+  radial-gradient(800px 420px at 90% 10%,rgba(255,196,0,.16),transparent 60%),var(--ink);color:#fff}
+.hero .container{position:relative;z-index:2}
+.hero .eyebrow{color:var(--accent);border-color:var(--accent)}
+.hero .eyebrow::before{counter-increment:none;content:"// "}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.7rem);max-width:840px;margin-bottom:22px;font-weight:900}
+.hero h1 em{font-style:normal;background:var(--accent);color:var(--ink);padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{color:#b7c0c9;max-width:660px;font-size:1.1rem;margin-bottom:34px}
+.circuit{position:absolute;right:-40px;top:40px;width:min(640px,70%);height:auto;z-index:1;opacity:.9;pointer-events:none}
+.circuit path{fill:none;stroke:#3a444e;stroke-width:2}
+.circuit .pulse{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:40 400;animation:flow 3.2s linear infinite}
+.circuit circle{fill:var(--ink);stroke:var(--accent);stroke-width:2}
+@keyframes flow{to{stroke-dashoffset:-440}}
+@media(prefers-reduced-motion:reduce){.circuit .pulse{animation:none}}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;font-weight:800;text-decoration:none;border:2px solid var(--accent);cursor:pointer;font-size:.9rem;font-family:inherit;text-transform:uppercase;letter-spacing:.06em;transition:.15s}
+.btn.primary{background:var(--accent);color:var(--ink)}
+.btn.primary:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.btn.ghost{background:none;color:#fff;border-color:#59636d}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:64px;border:1px solid #2f3943;background:rgba(255,255,255,.03)}
+.stat{padding:20px 22px;border-left:4px solid var(--accent)}
+.stat b{display:block;color:#fff;font-size:1rem;margin-bottom:4px}
+.stat span{color:#9aa5b0;font-size:.88rem}
+
+/* cards */
+.alt{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ink);padding:26px;transition:.2s;position:relative}
+.card:hover{border-top-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 28px rgba(18,22,26,.12)}
+.ico{width:48px;height:48px;background:var(--ink);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.08rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.94rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.checks{list-style:none;display:grid;gap:0;border:1px solid var(--line);background:var(--panel)}
+.checks li{padding:16px 18px 16px 52px;position:relative;color:var(--muted);border-bottom:1px solid var(--line);font-size:.95rem}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";position:absolute;left:16px;top:19px;width:22px;height:22px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312161a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+.checks b{color:var(--ink)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ph{aspect-ratio:4/3;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:16px;font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;background:
+  linear-gradient(rgba(18,22,26,.06) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,rgba(18,22,26,.06) 1px,transparent 1px) 0 0/24px 24px,#fff;position:relative}
+.ph::before{content:"";position:absolute;left:0;top:0;width:44px;height:6px;background:var(--accent)}
+.gallery img{aspect-ratio:4/3;object-fit:cover;width:100%;border-bottom:4px solid var(--accent)}
+
+/* forms */
+form{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:.72rem;color:var(--ink);display:grid;gap:5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono)}
+input,textarea,select{background:#fff;border:1px solid #b9beb6;border-bottom:2px solid var(--ink);color:var(--ink);padding:11px 12px;font:inherit;font-size:.95rem;font-weight:400;text-transform:none;letter-spacing:0;width:100%;border-radius:0}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--accent-d);border-bottom:2px solid var(--accent);box-shadow:0 0 0 3px rgba(255,196,0,.35)}
+textarea{min-height:110px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);text-transform:none;letter-spacing:0;font-family:inherit;font-weight:400}
+.check input{width:auto;margin-top:4px;accent-color:var(--ink)}
+.hp{position:absolute;left:-9999px;opacity:0;height:0}
+.msg{padding:12px;font-size:.9rem;display:none}
+.msg.ok{display:block;background:#e6f5ea;border-left:4px solid #1e9a4b}
+.msg.err{display:block;background:#fdeaea;border-left:4px solid #d33}
+.formbox{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--accent);padding:28px}
+.formbox h3{margin-bottom:16px;font-size:1.25rem}
+
+/* jobs */
+.job{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);padding:18px 22px;margin-bottom:12px}
+.job h3{font-size:1.05rem}
+.job p{color:var(--muted);font-size:.88rem}
+.tag{background:var(--ink);color:var(--accent);padding:3px 10px;font-size:.72rem;font-weight:700;font-family:var(--mono);letter-spacing:.1em}
+
+/* contact */
+.contact-list{list-style:none;display:grid;gap:18px;color:var(--ink)}
+.contact-list li{padding-left:16px;border-left:4px solid var(--accent)}
+.contact-list b{color:var(--muted);display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-family:var(--mono)}
+.contact-list a{color:var(--blue);text-decoration:none;font-weight:600}
+
+footer{background:var(--ink);color:#9aa5b0;padding:34px 0;font-size:.88rem;position:relative;margin-top:8px}
+footer::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:repeating-linear-gradient(-45deg,var(--accent) 0 12px,var(--ink) 12px 24px)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{margin-right:18px;cursor:pointer;text-decoration:none;border-bottom:1px solid #4a545e;color:#cfd6dd}
+.foot a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(18,22,26,.8);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-top:6px solid var(--accent);max-width:680px;max-height:85vh;overflow:auto;padding:28px;width:100%}
+.modal-box h3{margin-bottom:14px;font-size:1.3rem}
+.modal-box p{color:var(--muted);margin-bottom:10px;font-size:.93rem}
+.modal-box button{margin-top:10px;color:var(--ink)}
+
+@media(max-width:860px){
+  .two,.row{grid-template-columns:1fr}
+  .burger{display:block}
+  nav{position:absolute;top:68px;left:0;right:0;background:var(--ink2);display:none;border-bottom:1px solid #2f3943}
+  nav.open{display:block}
+  nav ul{flex-direction:column;padding:16px 20px;gap:14px}
+  section{padding:64px 0}
+  .circuit{opacity:.35;width:100%;right:-80px}
+  .hero{padding:96px 0 72px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#top">ESTK<span>.</span>TECHNIK</a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#about" data-i18n="nav_about"></a></li>
+        <li><a href="#services" data-i18n="nav_services"></a></li>
+        <li><a href="#references" data-i18n="nav_refs"></a></li>
+        <li><a href="#careers" data-i18n="nav_careers"></a></li>
+        <li><a href="#contact" data-i18n="nav_contact"></a></li>
+      </ul>
+    </nav>
+    <div class="lang" id="lang">
+      <button data-lang="de">DE</button>
+      <button data-lang="sk">SK</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <svg class="circuit" viewBox="0 0 640 420" aria-hidden="true">
+  <path d="M0 80h180l40 40h160l40-40h220"/><path d="M0 200h120l50 50h200l50-50h220"/><path d="M0 320h260l40-40h140l40 40h160"/>
+  <path d="M220 120v80M420 120v80M300 280v60M440 280v60"/>
+  <path class="pulse" d="M0 80h180l40 40h160l40-40h220"/><path class="pulse" style="animation-delay:-1.2s" d="M0 200h120l50 50h200l50-50h220"/><path class="pulse" style="animation-delay:-2.2s" d="M0 320h260l40-40h140l40 40h160"/>
+  <circle cx="180" cy="80" r="7"/><circle cx="420" cy="120" r="7"/><circle cx="170" cy="250" r="7"/><circle cx="470" cy="200" r="7"/><circle cx="300" cy="280" r="7"/><circle cx="440" cy="320" r="7"/>
+</svg>
+    <div class="container">
+    <p class="eyebrow" data-i18n="hero_eyebrow"></p>
+    <h1 data-i18n-html="hero_title"></h1>
+    <p data-i18n="hero_text"></p>
+    <div class="btns">
+      <a class="btn primary" href="#contact" data-i18n="hero_cta1"></a>
+      <a class="btn ghost" href="#careers" data-i18n="hero_cta2"></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-i18n="s1_t"></b><span data-i18n="s1_d"></span></div>
+      <div class="stat"><b data-i18n="s2_t"></b><span data-i18n="s2_d"></span></div>
+      <div class="stat"><b data-i18n="s3_t"></b><span data-i18n="s3_d"></span></div>
+      <div class="stat"><b data-i18n="s4_t"></b><span data-i18n="s4_d"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="alt">
+  <div class="container two">
+    <div>
+      <p class="eyebrow" data-i18n="nav_about"></p>
+      <h2 data-i18n="about_title"></h2>
+      <p class="lead" data-i18n="about_text"></p>
+      <p style="color:var(--muted)" data-i18n="about_text2"></p>
+    </div>
+    <ul class="checks">
+      <li><b data-i18n="w1_t"></b> – <span data-i18n="w1_d"></span></li>
+      <li><b data-i18n="w2_t"></b> – <span data-i18n="w2_d"></span></li>
+      <li><b data-i18n="w3_t"></b> – <span data-i18n="w3_d"></span></li>
+      <li><b data-i18n="w4_t"></b> – <span data-i18n="w4_d"></span></li>
+      <li><b data-i18n="w5_t"></b> – <span data-i18n="w5_d"></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="eyebrow" data-i18n="nav_services"></p>
+    <h2 data-i18n="serv_title"></h2>
+    <p class="lead" data-i18n="serv_lead"></p>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/></svg></div><h3 data-i18n="sv1_t"></h3><p data-i18n="sv1_d"></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M7 7h10v4a5 5 0 0 1-10 0zM12 16v6"/></svg></div><h3 data-i18n="sv2_t"></h3><p data-i18n="sv2_d"></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M7 7v10M12 7v10M17 7v10"/></svg></div><h3 data-i18n="sv3_t"></h3><p data-i18n="sv3_d"></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><path d="M8 8h3M8 12h3M8 16h3M15 8h1M15 12h1M15 16h1"/></svg></div><h3 data-i18n="sv4_t"></h3><p data-i18n="sv4_d"></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div><h3 data-i18n="sv5_t"></h3><p data-i18n="sv5_d"></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-7 5M12 12l7 5"/></svg></div><h3 data-i18n="sv6_t"></h3><p data-i18n="sv6_d"></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12zM9 21v-6h6v6"/></svg></div><h3 data-i18n="sv7_t"></h3><p data-i18n="sv7_d"></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M12 8v5M12 16v.5"/></svg></div><h3 data-i18n="sv8_t"></h3><p data-i18n="sv8_d"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references" class="alt">
+  <div class="container">
+    <p class="eyebrow" data-i18n="nav_refs"></p>
+    <h2 data-i18n="ref_title"></h2>
+    <p class="lead" data-i18n="ref_lead"></p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- CERTS + DOCS -->
+<section id="certs">
+  <div class="container two">
+    <div>
+      <p class="eyebrow" data-i18n="cert_eyebrow"></p>
+      <h2 data-i18n="cert_title"></h2>
+      <p style="color:var(--muted)" data-i18n="cert_text"></p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg></div>
+      <h3 data-i18n="doc_title"></h3>
+      <p style="margin-bottom:16px" data-i18n="doc_text"></p>
+      <a class="btn primary" href="documents/ESTK-Technik-Booklet.pdf" download data-i18n="doc_btn"></a>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section id="careers" class="alt">
+  <div class="container two">
+    <div>
+      <p class="eyebrow" data-i18n="nav_careers"></p>
+      <h2 data-i18n="car_title"></h2>
+      <p class="lead" style="margin-bottom:24px" data-i18n="car_lead"></p>
+      <div id="jobs"></div>
+    </div>
+    <div class="formbox">
+      <h3 data-i18n="rec_title"></h3>
+      <form id="recForm" novalidate>
+        <div class="row">
+          <label><span data-i18n="f_name"></span><input name="name" required></label>
+          <label><span data-i18n="f_phone"></span><input name="phone" type="tel" required></label>
+        </div>
+        <label><span data-i18n="f_email"></span><input name="email" type="email" required></label>
+        <div class="row">
+          <label><span data-i18n="f_position"></span>
+            <select name="position">
+              <option data-i18n="pos1"></option>
+              <option data-i18n="pos2"></option>
+              <option data-i18n="pos3"></option>
+              <option data-i18n="pos4"></option>
+            </select>
+          </label>
+          <label><span data-i18n="f_exp"></span><input name="exp" type="number" min="0" max="50"></label>
+        </div>
+        <label><span data-i18n="f_lang"></span>
+          <select name="german">
+            <option value="-">–</option><option>A1–A2</option><option>B1–B2</option><option>C1+</option>
+          </select>
+        </label>
+        <label><span data-i18n="f_msg"></span><textarea name="message"></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="check"><input type="checkbox" name="consent" required><span data-i18n="f_consent"></span></label>
+        <div class="msg" id="recMsg"></div>
+        <button class="btn primary" type="submit" data-i18n="f_send"></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container two">
+    <div>
+      <p class="eyebrow" data-i18n="nav_contact"></p>
+      <h2 data-i18n="con_title"></h2>
+      <p class="lead" style="margin-bottom:24px" data-i18n="con_lead"></p>
+      <ul class="contact-list">
+        <li><b data-i18n="c_person"></b>Erik Pocisk</li>
+        <li><b>E-Mail</b><a href="mailto:info@estk-technik.de">info@estk-technik.de</a></li>
+        <li><b data-i18n="f_phone"></b><a href="tel:+421911833805">+421 911 833 805</a></li>
+        <li><b data-i18n="c_addr"></b>ESTK Technik s.r.o.<br>Školská 618/6, 941 11 Palárikovo, Slovensko</li>
+        <li><b data-i18n="c_social"></b><span id="social"></span></li>
+      </ul>
+    </div>
+    <div class="formbox">
+      <h3 data-i18n="cf_title"></h3>
+      <form id="conForm" novalidate>
+        <div class="row">
+          <label><span data-i18n="f_name"></span><input name="name" required></label>
+          <label><span data-i18n="f_company"></span><input name="company"></label>
+        </div>
+        <div class="row">
+          <label><span data-i18n="f_email"></span><input name="email" type="email" required></label>
+          <label><span data-i18n="f_phone"></span><input name="phone" type="tel"></label>
+        </div>
+        <label><span data-i18n="f_msg2"></span><textarea name="message" required></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="check"><input type="checkbox" name="consent" required><span data-i18n="f_consent"></span></label>
+        <div class="msg" id="conMsg"></div>
+        <button class="btn primary" type="submit" data-i18n="f_send"></button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <div>© <span id="year"></span> ESTK Technik s.r.o. · IČO 56738269</div>
+    <div>
+      <a data-open="imprint" data-i18n="legal_imprint"></a>
+      <a data-open="privacy" data-i18n="legal_privacy"></a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal" id="m-imprint"><div class="modal-box">
+  <h3 data-i18n="legal_imprint"></h3>
+  <p><b>ESTK Technik s.r.o.</b><br>Školská 618/6, 941 11 Palárikovo, Slovenská republika</p>
+  <p>IČO: 56738269<br>DIČ: 2122416758<br>IČ DPH / USt-IdNr.: SK2122416758</p>
+  <p data-i18n="imp_reg"></p>
+  <p data-i18n="imp_rep"></p>
+  <p>E-Mail: info@estk-technik.de<br>Tel.: +421 911 833 805</p>
+  <button class="btn primary" data-close data-i18n="close"></button>
+</div></div>
+
+<div class="modal" id="m-privacy"><div class="modal-box">
+  <h3 data-i18n="legal_privacy"></h3>
+  <p data-i18n="pr_1"></p>
+  <p data-i18n="pr_2"></p>
+  <p data-i18n="pr_3"></p>
+  <p data-i18n="pr_4"></p>
+  <button class="btn primary" data-close data-i18n="close"></button>
+</div></div>
+
+<script>
+/* ============ CONFIG – easy to edit ============ */
+const CONFIG = {
+  email: "info@estk-technik.de",
+  // Fill in when profiles exist; empty = hidden
+  social: { LinkedIn: "", Facebook: "", Instagram: "" },
+  // Add real project photos here: {src:"img/projekt1.jpg", alt:"..."}
+  gallery: [],
+  // Job offers – add/remove easily
+  jobs: [
+    { title:{de:"Elektromonteur (m/w/d)", sk:"Elektromontér (m/ž)", en:"Electrician (m/f/d)"}, place:{de:"Deutschland · Vollzeit", sk:"Nemecko · plný úväzok", en:"Germany · full-time"} },
+    { title:{de:"Vorarbeiter / Bauleiter Elektro", sk:"Predák / stavbyvedúci elektro", en:"Foreman / electrical site manager"}, place:{de:"Deutschland · Vollzeit", sk:"Nemecko · plný úväzok", en:"Germany · full-time"} },
+    { title:{de:"KNX-Techniker", sk:"KNX technik", en:"KNX technician"}, place:{de:"Deutschland · Vollzeit", sk:"Nemecko · plný úväzok", en:"Germany · full-time"} }
+  ]
+};
+
+/* ============ TRANSLATIONS ============ */
+const T = {
+de:{
+nav_about:"Über uns",nav_services:"Leistungen",nav_refs:"Referenzen",nav_careers:"Karriere",nav_contact:"Kontakt",
+hero_eyebrow:"Elektromontage · Elektroinstallation · Deutschland",
+hero_title:"Ihr verlässlicher Partner für <em>Elektromontage</em> auf deutschen Baustellen",
+hero_text:"Wir stellen qualifizierte, eigenständig arbeitende Montageteams mit eigener fachlicher Leitung – für Gewerbe-, Industrie-, Verwaltungs- und öffentliche Bauten sowie den Modulbau.",
+hero_cta1:"Projekt anfragen",hero_cta2:"Jetzt bewerben",
+s1_t:"Geschäftsführer vor Ort",s1_d:"Persönlich auf den Baustellen präsent",
+s2_t:"Eigenständige Teams",s2_d:"Mit eigener Leitung und Organisation",
+s3_t:"Deutsche Standards",s3_d:"Normen- und Sprachkenntnis",
+s4_t:"Lückenlose Dokumentation",s4_d:"Transparent und nachvollziehbar",
+about_title:"Ausführende Elektrofirma – keine Personalagentur",
+about_text:"ESTK Technik s.r.o. ist spezialisiert auf die Realisierung von Elektroinstallationen und fachgerechte Elektromontageleistungen, vor allem auf dem deutschen Markt. Wir betreuen Projekte von der Vorbereitung bis zur Fertigstellung.",
+about_text2:"Unser Ziel ist der Aufbau langfristiger Geschäftspartnerschaften, die auf Vertrauen, Zuverlässigkeit und Verantwortung beruhen – nicht auf möglichst vielen kurzfristigen Aufträgen.",
+w1_t:"Persönliche Präsenz",w1_d:"Der Geschäftsführer ist regelmäßig auf der Baustelle, steuert Abläufe, kontrolliert die Qualität und kommuniziert direkt mit Ihnen.",
+w2_t:"Keine reine Arbeitskräfte-Vermittlung",w2_d:"Eingespielte, selbstständige Montageteams mit eigener fachlicher Führung.",
+w3_t:"Erfahrung in Großprojekten",w3_d:"Praxis aus umfangreichen Projekten in Deutschland, Kenntnis der deutschen technischen Standards.",
+w4_t:"Direkte Kommunikation auf Deutsch",w4_d:"Kurze Wege, klare Absprachen, schnelle Reaktion.",
+w5_t:"Präzision & Termintreue",w5_d:"Hohe Ausführungsqualität, eingehaltene Termine und konsequente Dokumentation.",
+serv_title:"Unsere Leistungen",serv_lead:"Komplette Elektromontage für Gewerbe, Industrie, Verwaltung, öffentliche Gebäude und modulare Bauweise.",
+sv1_t:"Starkstrominstallation",sv1_d:"Energieverteilung, Zuleitungen und Installation nach geltenden Normen.",
+sv2_t:"Schwachstrom & Verkabelung",sv2_d:"Strukturierte Verkabelung und Installation von Kommunikationstechnik.",
+sv3_t:"Kabeltragsysteme",sv3_d:"Montage von Kabeltrassen, Kabelrinnen und Tragsystemen.",
+sv4_t:"Schaltschränke & Verteiler",sv4_d:"Montage und Anschluss von Schaltschränken und Verteilern.",
+sv5_t:"Beleuchtung",sv5_d:"Installation von Beleuchtungsanlagen und Leuchten.",
+sv6_t:"Datennetzwerke",sv6_d:"Aufbau und Installation von Datennetzen.",
+sv7_t:"KNX-Gebäudeautomation",sv7_d:"Intelligente Gebäudesysteme mit KNX.",
+sv8_t:"Brandmelde- & Sicherheitstechnik",sv8_d:"Installation von Brandmelde- und Sicherungssystemen.",
+ref_title:"Referenzen & Projekte",ref_lead:"Einblicke in unsere realisierten Projekte. Fotos und Referenzen werden laufend ergänzt.",
+ph:"Projektfoto folgt",
+cert_eyebrow:"Qualität",cert_title:"Zertifikate & Befugnisse",
+cert_text:"Hier führen wir unsere Zertifikate, Qualifikationen und Befugnisse auf. (Inhalt wird mit den tatsächlichen Nachweisen ergänzt.)",
+doc_title:"Firmenbooklet",doc_text:"Unsere Firmenpräsentation als PDF zum Herunterladen.",doc_btn:"Booklet herunterladen",
+car_title:"Karriere bei ESTK",car_lead:"Wir suchen qualifizierte Elektriker und Monteure für Projekte in Deutschland. Werden Sie Teil eines zuverlässigen Teams.",
+rec_title:"Bewerbungsformular",
+f_name:"Name",f_phone:"Telefon",f_email:"E-Mail",f_position:"Position",f_exp:"Berufserfahrung (Jahre)",f_lang:"Deutschkenntnisse",f_msg:"Nachricht / Kurzprofil",
+pos1:"Elektromonteur",pos2:"Vorarbeiter / Bauleiter",pos3:"KNX-Techniker",pos4:"Sonstiges",
+f_consent:"Ich stimme der Verarbeitung meiner personenbezogenen Daten zu (siehe Datenschutz).",f_send:"Absenden",
+f_company:"Firma",f_msg2:"Ihre Anfrage",
+con_title:"Sprechen wir über Ihr Projekt",con_lead:"Senden Sie uns Ihre Anfrage – wir melden uns zeitnah.",
+c_person:"Ansprechpartner",c_addr:"Sitz",c_social:"Social Media",cf_title:"Projektanfrage",
+legal_imprint:"Impressum",legal_privacy:"Datenschutz",close:"Schließen",
+imp_reg:"Eingetragen im Handelsregister: Okresný súd Nitra, Abteilung Sro, Einlage Nr. 65157/N.",
+imp_rep:"Vertreten durch den Geschäftsführer: Erik Pocisk.",
+pr_1:"Verantwortlicher: ESTK Technik s.r.o., Školská 618/6, 941 11 Palárikovo, Slowakei, info@estk-technik.de.",
+pr_2:"Wir verarbeiten die in den Formularen angegebenen Daten ausschließlich zur Bearbeitung Ihrer Anfrage bzw. Bewerbung (Art. 6 Abs. 1 lit. a/b DSGVO).",
+pr_3:"Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit sowie ein Beschwerderecht bei der Aufsichtsbehörde.",
+pr_4:"Hinweis: Dieser Text ist ein Entwurf und muss vor Veröffentlichung rechtlich geprüft und ergänzt werden (z. B. Analytics, Hosting, Speicherdauer).",
+ok:"Vielen Dank! Ihr E-Mail-Programm wurde geöffnet – bitte senden Sie die Nachricht ab.",
+err:"Bitte füllen Sie alle Pflichtfelder aus und stimmen Sie dem Datenschutz zu."
+},
+sk:{
+nav_about:"O nás",nav_services:"Služby",nav_refs:"Referencie",nav_careers:"Kariéra",nav_contact:"Kontakt",
+hero_eyebrow:"Elektromontáže · Elektroinštalácie · Nemecko",
+hero_title:"Váš spoľahlivý partner pre <em>elektromontáže</em> na nemeckých stavbách",
+hero_text:"Poskytujeme kvalifikované, samostatne fungujúce montážne tímy s vlastným odborným vedením – pre komerčné, priemyselné, administratívne a verejné objekty vrátane modulárnej výstavby.",
+hero_cta1:"Dopyt na projekt",hero_cta2:"Pracovné ponuky",
+s1_t:"Konateľ priamo na stavbe",s1_d:"Osobná prítomnosť na projektoch",
+s2_t:"Samostatné tímy",s2_d:"S vlastným vedením a organizáciou",
+s3_t:"Nemecké štandardy",s3_d:"Znalosť noriem a jazyka",
+s4_t:"Dôsledná dokumentácia",s4_d:"Transparentne a dohľadateľne",
+about_title:"Realizačná elektro firma – nie personálna agentúra",
+about_text:"ESTK Technik s. r. o. sa špecializuje na realizáciu elektroinštalácií a poskytovanie odborných elektromontážnych služieb, predovšetkým na nemeckom trhu. Sprevádzame projekty od prípravy až po dokončenie.",
+about_text2:"Naším cieľom je budovanie dlhodobých obchodných partnerstiev založených na dôvere, spoľahlivosti a zodpovednosti – nie získavanie čo najväčšieho množstva krátkodobých zákaziek.",
+w1_t:"Osobná angažovanosť",w1_d:"Konateľ je pravidelne na stavbách, organizuje práce, kontroluje kvalitu a komunikuje priamo s partnermi.",
+w2_t:"Nie sprostredkovateľ pracovnej sily",w2_d:"Stabilné, zohraté a samostatné tímy s vlastným odborným vedením.",
+w3_t:"Skúsenosti s rozsiahlymi projektmi",w3_d:"Prax z veľkých projektov v Nemecku a znalosť nemeckých technických štandardov.",
+w4_t:"Priama komunikácia v nemčine",w4_d:"Krátke cesty, jasné dohody, rýchla reakcia.",
+w5_t:"Precíznosť a dodržiavanie termínov",w5_d:"Kvalitné vykonanie, dodržané termíny a dôsledná dokumentácia.",
+serv_title:"Naše služby",serv_lead:"Kompletné elektromontáže pre komerčné, priemyselné, administratívne a verejné objekty a modulárnu výstavbu.",
+sv1_t:"Silnoprúdové inštalácie",sv1_d:"Rozvody energie, prívody a inštalácie podľa platných noriem.",
+sv2_t:"Slaboprúd a kabeláž",sv2_d:"Štruktúrovaná kabeláž a inštalácia komunikačných systémov.",
+sv3_t:"Káblové nosné systémy",sv3_d:"Montáž káblových trás, žľabov a nosných systémov.",
+sv4_t:"Rozvádzače",sv4_d:"Montáž a zapojenie rozvádzačov a rozvodníc.",
+sv5_t:"Osvetlenie",sv5_d:"Inštalácia osvetľovacích systémov a svietidiel.",
+sv6_t:"Dátové siete",sv6_d:"Budovanie a inštalácia dátových sietí.",
+sv7_t:"Inteligentné systémy KNX",sv7_d:"Inteligentné riadenie budov pomocou KNX.",
+sv8_t:"Požiarne a zabezpečovacie systémy",sv8_d:"Inštalácia požiarnych a zabezpečovacích systémov.",
+ref_title:"Referencie a realizované projekty",ref_lead:"Ukážky našich realizácií. Fotografie a referencie priebežne dopĺňame.",
+ph:"Fotografia projektu pripravujeme",
+cert_eyebrow:"Kvalita",cert_title:"Certifikáty a oprávnenia",
+cert_text:"Tu uvedieme naše certifikáty, kvalifikácie a oprávnenia. (Obsah sa doplní podľa skutočných dokladov.)",
+doc_title:"Firemný booklet",doc_text:"Našu firemnú prezentáciu si môžete stiahnuť vo formáte PDF.",doc_btn:"Stiahnuť booklet",
+car_title:"Kariéra v ESTK",car_lead:"Hľadáme kvalifikovaných elektrikárov a montérov na projekty v Nemecku. Staňte sa súčasťou spoľahlivého tímu.",
+rec_title:"Náborový formulár",
+f_name:"Meno",f_phone:"Telefón",f_email:"E-mail",f_position:"Pozícia",f_exp:"Prax (roky)",f_lang:"Znalosť nemčiny",f_msg:"Správa / stručný profil",
+pos1:"Elektromontér",pos2:"Predák / stavbyvedúci",pos3:"KNX technik",pos4:"Iné",
+f_consent:"Súhlasím so spracovaním osobných údajov (pozri Ochrana osobných údajov).",f_send:"Odoslať",
+f_company:"Firma",f_msg2:"Váš dopyt",
+con_title:"Poďme sa porozprávať o vašom projekte",con_lead:"Pošlite nám dopyt – ozveme sa vám čo najskôr.",
+c_person:"Kontaktná osoba",c_addr:"Sídlo",c_social:"Sociálne siete",cf_title:"Dopyt na projekt",
+legal_imprint:"Právne informácie",legal_privacy:"Ochrana osobných údajov",close:"Zavrieť",
+imp_reg:"Zapísaná v Obchodnom registri Okresného súdu Nitra, oddiel: Sro, vložka č. 65157/N.",
+imp_rep:"Zastúpená konateľom: Erik Pocisk.",
+pr_1:"Prevádzkovateľ: ESTK Technik s.r.o., Školská 618/6, 941 11 Palárikovo, Slovensko, info@estk-technik.de.",
+pr_2:"Údaje z formulárov spracúvame výlučne na vybavenie vášho dopytu alebo uchádzania sa o prácu (čl. 6 ods. 1 písm. a/b GDPR).",
+pr_3:"Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, namietanie a prenosnosť údajov, ako aj právo podať sťažnosť dozornému orgánu.",
+pr_4:"Poznámka: Tento text je návrh a pred zverejnením ho treba právne skontrolovať a doplniť (napr. analytika, hosting, doba uchovávania).",
+ok:"Ďakujeme! Otvoril sa váš e-mailový program – správu prosím odošlite.",
+err:"Vyplňte prosím všetky povinné polia a potvrďte súhlas so spracovaním údajov."
+},
+en:{
+nav_about:"About",nav_services:"Services",nav_refs:"References",nav_careers:"Careers",nav_contact:"Contact",
+hero_eyebrow:"Electrical assembly · Installation · Germany",
+hero_title:"Your reliable partner for <em>electrical installation</em> on German construction sites",
+hero_text:"We provide qualified, self-managed installation teams with their own technical leadership – for commercial, industrial, administrative and public buildings, including modular construction.",
+hero_cta1:"Request a project",hero_cta2:"Apply now",
+s1_t:"Managing director on site",s1_d:"Personally present on projects",
+s2_t:"Self-managed teams",s2_d:"Own leadership and organisation",
+s3_t:"German standards",s3_d:"Knowledge of norms and language",
+s4_t:"Thorough documentation",s4_d:"Transparent and traceable",
+about_title:"An executing electrical contractor – not a staffing agency",
+about_text:"ESTK Technik s.r.o. specialises in electrical installations and professional electrical assembly services, primarily on the German market. We support projects from preparation through completion.",
+about_text2:"Our goal is to build long-term business partnerships based on trust, reliability and responsibility – not to collect as many short-term orders as possible.",
+w1_t:"Personal involvement",w1_d:"Our managing director is regularly on site, organises the work, checks quality and communicates directly with partners.",
+w2_t:"Not just a labour broker",w2_d:"Stable, well-rehearsed, independent teams with their own technical leadership.",
+w3_t:"Experience in large projects",w3_d:"Hands-on experience from major projects in Germany and knowledge of German technical standards.",
+w4_t:"Direct communication in German",w4_d:"Short paths, clear agreements, fast response.",
+w5_t:"Precision & punctuality",w5_d:"High-quality execution, met deadlines and consistent documentation.",
+serv_title:"Our services",serv_lead:"Complete electrical installation for commercial, industrial, administrative and public buildings and modular construction.",
+sv1_t:"Power installations",sv1_d:"Power distribution, supply lines and installation to current standards.",
+sv2_t:"Low-voltage & cabling",sv2_d:"Structured cabling and communication systems installation.",
+sv3_t:"Cable support systems",sv3_d:"Installation of cable trays, ladders and support systems.",
+sv4_t:"Switchboards",sv4_d:"Installation and connection of switchboards and distribution boards.",
+sv5_t:"Lighting",sv5_d:"Installation of lighting systems and luminaires.",
+sv6_t:"Data networks",sv6_d:"Building and installing data networks.",
+sv7_t:"KNX smart building",sv7_d:"Intelligent building control with KNX.",
+sv8_t:"Fire & security systems",sv8_d:"Installation of fire alarm and security systems.",
+ref_title:"References & projects",ref_lead:"A look at our completed projects. Photos and references are added continuously.",
+ph:"Project photo coming soon",
+cert_eyebrow:"Quality",cert_title:"Certificates & qualifications",
+cert_text:"Our certificates, qualifications and authorisations will be listed here. (Content to be added from the actual documents.)",
+doc_title:"Company booklet",doc_text:"Download our company presentation as a PDF.",doc_btn:"Download booklet",
+car_title:"Careers at ESTK",car_lead:"We are looking for qualified electricians and installers for projects in Germany. Join a reliable team.",
+rec_title:"Application form",
+f_name:"Name",f_phone:"Phone",f_email:"Email",f_position:"Position",f_exp:"Experience (years)",f_lang:"German level",f_msg:"Message / short profile",
+pos1:"Electrician",pos2:"Foreman / site manager",pos3:"KNX technician",pos4:"Other",
+f_consent:"I consent to the processing of my personal data (see Privacy Policy).",f_send:"Send",
+f_company:"Company",f_msg2:"Your enquiry",
+con_title:"Let's talk about your project",con_lead:"Send us your enquiry – we'll get back to you promptly.",
+c_person:"Contact person",c_addr:"Registered office",c_social:"Social media",cf_title:"Project enquiry",
+legal_imprint:"Legal notice",legal_privacy:"Privacy policy",close:"Close",
+imp_reg:"Registered in the Commercial Register, District Court Nitra, Section Sro, Insert No. 65157/N.",
+imp_rep:"Represented by the managing director: Erik Pocisk.",
+pr_1:"Controller: ESTK Technik s.r.o., Školská 618/6, 941 11 Palárikovo, Slovakia, info@estk-technik.de.",
+pr_2:"We process the data you enter in the forms solely to handle your enquiry or application (Art. 6(1)(a)/(b) GDPR).",
+pr_3:"You have the right of access, rectification, erasure, restriction, objection and data portability, and the right to lodge a complaint with a supervisory authority.",
+pr_4:"Note: This text is a draft and must be legally reviewed and completed before publication (e.g. analytics, hosting, retention periods).",
+ok:"Thank you! Your email client has opened – please send the message.",
+err:"Please fill in all required fields and accept the privacy policy."
+}};
+
+/* ============ ENGINE ============ */
+let lang = "de";
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+
+function setLang(l){
+  if(!T[l]) l="de";
+  lang=l;
+  try{localStorage.setItem("estk-lang",l)}catch(e){}
+  document.documentElement.lang=l;
+  $$("[data-i18n]").forEach(el=>el.textContent=T[l][el.dataset.i18n]??"");
+  $$("[data-i18n-html]").forEach(el=>el.innerHTML=T[l][el.dataset.i18nHtml]??"");
+  $$("#lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  renderGallery(); renderJobs(); renderSocial();
+}
+
+function renderGallery(){
+  const g=$("#gallery"); g.innerHTML="";
+  if(CONFIG.gallery.length){
+    CONFIG.gallery.forEach(p=>{const i=document.createElement("img");i.src=p.src;i.alt=p.alt||"";i.loading="lazy";g.appendChild(i)});
+  } else {
+    for(let i=0;i<6;i++){const d=document.createElement("div");d.className="ph";d.textContent=T[lang].ph;g.appendChild(d)}
+  }
+}
+function renderJobs(){
+  const box=$("#jobs"); box.innerHTML="";
+  CONFIG.jobs.forEach(j=>{
+    const d=document.createElement("div");d.className="job";
+    d.innerHTML=`<div><h3></h3><p></p></div><span class="tag"></span>`;
+    $("h3",d).textContent=j.title[lang];
+    $("p",d).textContent=j.place[lang];
+    $(".tag",d).textContent="ESTK";
+    box.appendChild(d);
+  });
+}
+function renderSocial(){
+  const s=$("#social"); s.innerHTML="";
+  const links=Object.entries(CONFIG.social).filter(([,u])=>u);
+  if(!links.length){ s.textContent="–"; return; }
+  links.forEach(([n,u],i)=>{
+    const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent=n;
+    s.appendChild(a); if(i<links.length-1) s.append(" · ");
+  });
+}
+
+/* forms: honeypot + min-time check + mailto fallback (no backend needed) */
+function handleForm(form,msgEl,subject){
+  const opened=Date.now();
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const fd=new FormData(form);
+    const bad=[...form.querySelectorAll("[required]")].some(f=>f.type==="checkbox"?!f.checked:!f.value.trim());
+    const emailOk=/^\S+@\S+\.\S+$/.test(fd.get("email")||"");
+    if(bad||!emailOk){msgEl.className="msg err";msgEl.textContent=T[lang].err;return}
+    if(fd.get("website")||Date.now()-opened<3000){return} // bot
+    const lines=[];
+    fd.forEach((v,k)=>{if(!["website","consent"].includes(k)&&v) lines.push(`${k}: ${v}`)});
+    location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    msgEl.className="msg ok";msgEl.textContent=T[lang].ok;
+    form.reset();
+  });
+}
+handleForm($("#recForm"),$("#recMsg"),"Bewerbung / Application – ESTK Website");
+handleForm($("#conForm"),$("#conMsg"),"Projektanfrage – ESTK Website");
+
+/* UI wiring */
+$$("#lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+$("#burger").addEventListener("click",()=>$("#nav").classList.toggle("open"));
+$$("#nav a").forEach(a=>a.addEventListener("click",()=>$("#nav").classList.remove("open")));
+$$("[data-open]").forEach(a=>a.addEventListener("click",()=>$("#m-"+a.dataset.open).classList.add("open")));
+$$(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m||e.target.hasAttribute("data-close"))m.classList.remove("open")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$$(".modal.open").forEach(m=>m.classList.remove("open"))});
+$("#year").textContent=new Date().getFullYear();
+
+/* init: German is the default */
+let saved="de"; try{saved=localStorage.getItem("estk-lang")||"de"}catch(e){}
+setLang(saved);
+</script>
+</body>
+</html>
