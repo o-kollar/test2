@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sprout — Resumable Data Binding</title>
+  <title>Sprout — Lazy Data Binding</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -103,6 +103,7 @@
        ====================================================================== */
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
+    [data-sprout-cloak] { visibility: hidden; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -659,7 +660,7 @@
     <a href="#top" class="brand-lockup">
       <span>Sprout</span>
       <span class="brand-dot" aria-hidden="true"></span>
-      <span class="brand-sub">Resumable data binding</span>
+      <span class="brand-sub">Lazy data binding</span>
     </a>
     <div class="ds-topbar-actions">
       <a class="btn btn-secondary btn-sm" href="#playground">
@@ -704,8 +705,9 @@
           <code>data:</code> declares state, <code>bind:</code> binds it to the DOM.
           The simplicity of
           <a href="https://alpinejs.dev/" target="_blank" rel="noopener">Alpine.js</a>,
-          with the lazy, resumable interactivity model of
-          <a href="https://qwik.dev/" target="_blank" rel="noopener">Qwik</a>.
+          with lazy activation inspired by
+          <a href="https://qwik.dev/" target="_blank" rel="noopener">Qwik</a>:
+          components only become reactive once someone interacts with them.
         </p>
         <div class="ds-intro-actions">
           <a class="btn btn-primary" href="#playground">Open the playground</a>
@@ -725,17 +727,20 @@
         <div class="stack">
           <div class="prose">
             <p>
-              Declare state with <code>data:</code> and the template renders it
-              immediately &mdash; no hydration, no JS execution required just to
-              display values. Framework code (effects, event handlers) is only
-              wired up for a component the first time the user actually interacts
-              with it, so pages with hundreds of components stay cheap until
-              they're touched.
+              Declare state with <code>data:</code> and Sprout renders it in a
+              single lightweight pass on load &mdash; no reactive proxies, effects
+              or per-element listeners. That machinery is only set up for a
+              component the first time the user actually interacts with it, so
+              pages with hundreds of components stay cheap until they're touched.
+              Rendering happens in the browser (there's no server rendering), so
+              add <code>data-sprout-cloak</code> to a root to keep it invisible
+              until its first paint.
             </p>
           </div>
 
           <div
             class="canvas-card"
+            data-sprout-cloak
             data:="{
               count: 0,
               name: 'World',
@@ -816,18 +821,20 @@
             <article class="canvas-card phase-card">
               <h3><span class="phase-index">1</span>Paint</h3>
               <p>
-                On load, <code>data:</code> is evaluated once and every
+                On load, <code>data:</code> is evaluated exactly once and every
                 <code>bind:*</code> in the subtree is rendered from it. No
                 reactivity, no listeners: just the current values on screen.
               </p>
             </article>
             <article class="canvas-card phase-card">
-              <h3><span class="phase-index">2</span>Resume</h3>
+              <h3><span class="phase-index">2</span>Activate</h3>
               <p>
                 A delegated listener on <code>document</code> waits for any event
-                a component cares about. The first one inside a root makes its
-                data reactive and adopts the painted DOM in place, so the element
-                you clicked or typed into is never replaced.
+                a component cares about. The first one inside a root makes that
+                same data object reactive and adopts the painted DOM in place, so
+                the element you clicked or typed into is never replaced. Form
+                fields edited before then (by the user or browser autofill) are
+                read back into state.
               </p>
             </article>
           </div>
@@ -836,8 +843,10 @@
             Event methods can also be <code>async</code>. While the promise runs,
             Sprout sets <code>pending</code> to <code>true</code>; the resolved value
             goes to <code>data</code> and a rejection to <code>error</code>. Sprout
-            only writes the fields you declare in <code>data:</code>, and when calls
-            overlap only the most recent result is kept.
+            only writes the fields you declare in <code>data:</code>. These fields
+            belong to the component's root, so calls from different list rows
+            share them: <code>pending</code> stays <code>true</code> until every
+            call has settled, and only the most recent call's result is kept.
           </p>
         </div>
       </section>
@@ -875,7 +884,7 @@
               <tbody>
                 <tr>
                   <td><span class="badge badge-accent">function</span></td>
-                  <td>Attach an event listener; <code>&lt;name&gt;</code> is the event name, e.g. <code>bind:click="save"</code>. Non-bubbling events such as <code>focus</code> work too.</td>
+                  <td>Attach an event listener; <code>&lt;name&gt;</code> is the event name, e.g. <code>bind:click="save"</code>. Handlers bubble like native listeners (inner first, then outer) and respect <code>event.stopPropagation()</code>. Non-bubbling events such as <code>focus</code> work too.</td>
                 </tr>
                 <tr>
                   <td><span class="badge badge-info">array</span></td>
@@ -903,7 +912,9 @@
             both <code>input</code> and <code>change</code>. Any further
             <code>bind:*</code> on the same control follows the rules above, so
             <code>bind:keydown="search"</code> or <code>bind:class</code> work
-            alongside the model. Attribute order doesn't matter for arrays: <code>bind:class="{ done: item.done }"</code> may come before
+            alongside the model. Number and range inputs store numbers (empty is
+            <code>null</code>), and <code>&lt;select multiple&gt;</code> stores an
+            array of values. Attribute order doesn't matter for arrays: <code>bind:class="{ done: item.done }"</code> may come before
             the list binding it depends on.
           </p>
         </div>
@@ -983,7 +994,8 @@
                 from untrusted strings with <code>Sprout.mount</code>, and expect
                 a strict <code>script-src</code> CSP to need <code>'unsafe-eval'</code>.
                 As a safety net, bindings never set <code>on*</code>/<code>srcdoc</code>
-                attributes or <code>javascript:</code> URLs.
+                attributes, <code>javascript:</code>/<code>vbscript:</code> URLs, or
+                <code>data:</code> URLs other than images.
               </p>
             </div>
           </details>
@@ -1028,12 +1040,15 @@
               <p>
                 Plain objects and arrays are wrapped deeply and memoized, so
                 <code>push</code>, <code>splice</code>, index writes, new keys and
-                <code>delete</code> all trigger updates. <code>Date</code>,
+                <code>delete</code> all trigger updates, as does shrinking an array
+                with <code>length = n</code>. <code>Date</code>,
                 <code>Map</code>, <code>Set</code> and class instances are stored
                 as-is; replace them to trigger an update. Inside a list,
                 <code>this</code> in a method is the row's scope: <code>item</code>
                 and <code>index</code> belong to the row, and every other property
                 reads and writes through to the root <code>data:</code> object.
+                If bindings keep re-triggering each other, Sprout stops after 100
+                re-runs in one update and logs an error instead of freezing the page.
               </p>
             </div>
           </details>
@@ -1047,8 +1062,11 @@
               <p>
                 Rows are keyed by object identity (or index for primitive values).
                 DOM nodes and their effects are reused, and only rows whose
-                position changed are moved. There are no cross-list moves or
-                transitions.
+                position changed are moved. A model bound to <code>item</code> in a
+                list of plain values (strings, numbers) writes back into the
+                array, as long as the list expression is the state array itself
+                rather than a derived copy such as <code>xs.filter(...)</code>.
+                There are no cross-list moves or transitions.
               </p>
             </div>
           </details>
@@ -1063,7 +1081,11 @@
                 Deciding a binding's type means evaluating it, and evaluating a
                 call runs it. Write handlers as a method reference
                 (<code>bind:click="save"</code>) or a no-argument arrow function
-                (<code>bind:click="() =&gt; remove(item.id)"</code>).
+                (<code>bind:click="() =&gt; remove(item.id)"</code>). Because Sprout
+                listens on <code>document</code>, a listener that calls
+                <code>stopPropagation()</code> before the event reaches the
+                document also stops Sprout handlers, just as it would for any
+                delegated listener.
               </p>
             </div>
           </details>
@@ -1121,7 +1143,7 @@
               </li>
               <li>
                 <span class="li li-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <span><code>bind:*</code> may only be a property path (<code>name</code>, <code>item.title</code>) rooted in that JSON state, <code>item</code>/<code>index</code>, or one of the tool's actions &mdash; no calls, operators or globals.</span>
+                <span><code>bind:*</code> may only be a property path (<code>name</code>, <code>item.title</code>) rooted in that JSON state, <code>item</code>/<code>index</code>, or one of the tool's actions &mdash; no calls, operators or globals. Only the tool's actions can handle events; built-ins such as <code>items.push</code> never run.</span>
               </li>
               <li>
                 <span class="li li-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -1129,7 +1151,7 @@
               </li>
               <li>
                 <span class="li li-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <span>Removed before mounting: scripts, frames, styles, forms, templates and non-HTML (SVG/MathML) elements; <code>on*</code>/<code>style</code> attributes; <code>javascript:</code>, <code>vbscript:</code> and <code>data:</code> URLs.</span>
+                <span>Removed before mounting: scripts, frames, styles, forms, templates and non-HTML (SVG/MathML) elements; <code>on*</code>/<code>style</code> attributes; <code>javascript:</code>, <code>vbscript:</code> and <code>data:</code> URLs; <code>id</code>/<code>name</code> values that would clash with the page or shadow <code>window</code>/<code>document</code> properties.</span>
               </li>
             </ul>
           </div>
@@ -1208,6 +1230,7 @@
      *                  object   -> class map ({ className: boolean })
      *                  scalar   -> textContent (name === "text") or attribute
      *                On input/select/textarea the first bind:* is a two-way model.
+     * Roots are painted once on load and become reactive on first interaction.
      ************************************************************/
 
     /**
@@ -1276,7 +1299,13 @@
 
         if (!hadKey) trigger(target, ITERATE);
         if (!hadKey || !Object.is(oldValue, raw)) trigger(target, key);
-        if (Array.isArray(target) && target.length !== oldLength) trigger(target, "length");
+
+        if (Array.isArray(target) && target.length !== oldLength) {
+          trigger(target, "length");
+
+          // Truncating via `length = n` deletes indices without calling deleteProperty.
+          for (let i = target.length; i < oldLength; i++) trigger(target, String(i));
+        }
 
         return result;
       },
@@ -1430,12 +1459,29 @@
       }
     }
 
-    function flushEffects() {
-      flushScheduled = false;
+    const MAX_EFFECT_RUNS_PER_FLUSH = 100;
 
-      for (const runner of effectQueue) {
-        effectQueue.delete(runner);
-        runner();
+    function flushEffects() {
+      const runs = new Map();
+
+      try {
+        // Runners scheduled while flushing are appended to the Set and picked up by this loop.
+        for (const runner of effectQueue) {
+          effectQueue.delete(runner);
+
+          const count = (runs.get(runner) ?? 0) + 1;
+
+          if (count > MAX_EFFECT_RUNS_PER_FLUSH) {
+            effectQueue.clear();
+            console.error(`Sprout: an effect re-ran more than ${MAX_EFFECT_RUNS_PER_FLUSH} times in one update. Two bindings are probably writing state the other reads; stopped to avoid an infinite loop.`);
+            break;
+          }
+
+          runs.set(runner, count);
+          runner();
+        }
+      } finally {
+        flushScheduled = false;
       }
     }
 
@@ -1445,13 +1491,16 @@
 
     const scopeMap = new WeakMap();
     const pendingRoots = new WeakSet();
+    const paintedData = new WeakMap();
+    const paintedControls = new WeakSet();
     const pristineTemplates = new WeakMap();
     const toolRoots = new WeakMap();
     const asyncCalls = new WeakMap();
     const delegatedEvents = new Set();
+    const LIST_SOURCE = Symbol("listSource");
+    const CLOAK_ATTRIBUTE = "data-sprout-cloak";
 
     let nextListId = 0;
-    let resumingModelTarget = null;
 
     function start() {
       mount(document);
@@ -1482,10 +1531,16 @@
           pendingRoots.add(root);
 
           try {
-            paintSubtree(root, createRootData(root), names);
+            const data = createRootData(root);
+
+            paintSubtree(root, data, names);
+            // Resume reuses this object, so data: is evaluated exactly once per root.
+            paintedData.set(root, data);
           } catch (error) {
             pendingRoots.delete(root);
             errors.push(error);
+          } finally {
+            root.removeAttribute(CLOAK_ATTRIBUTE);
           }
         }
       }
@@ -1559,6 +1614,7 @@
 
         if (model) {
           setModelValue(el, evaluate(model.value, data));
+          paintedControls.add(el);
         }
 
         for (const binding of bindings) {
@@ -1600,8 +1656,12 @@
 
       pendingRoots.delete(root);
 
+      const data = paintedData.get(root) ?? createRootData(root);
+
+      paintedData.delete(root);
+
       try {
-        scopeMap.set(root, reactive(createRootData(root)));
+        scopeMap.set(root, reactive(data));
         walk(root, el => bindElement(root, el));
       } catch (error) {
         console.error("Sprout: error resuming component.", error);
@@ -1650,13 +1710,24 @@
     }
 
     function bindModel(el, expression, scope) {
+      // A painted control may have been edited (by the user or browser autofill/restore)
+      // before activation; on the first run the DOM is the source of truth.
+      let adoptDomValue = paintedControls.delete(el);
+
       trackNodeEffect(el, effect(() => {
         const value = evaluate(expression, scope);
 
-        // The control the user is interacting with already shows a newer value than state.
-        if (el !== resumingModelTarget) {
-          setModelValue(el, value);
+        if (adoptDomValue) {
+          adoptDomValue = false;
+
+          if (!modelMatches(el, value)) {
+            untracked(() => setValue(expression, scope, readModelValue(el)));
+          }
+
+          return;
         }
+
+        setModelValue(el, value);
       }));
     }
 
@@ -1694,10 +1765,11 @@
             entries.delete(key);
             entry.itemScope.item = item;
             entry.itemScope.index = index;
+            toRaw(entry.itemScope)[LIST_SOURCE] = items;
           } else {
             const adopted = adoptable.shift();
             const node = adopted ?? template.cloneNode(true);
-            const itemScope = reactive(createItemScope(scope, item, index));
+            const itemScope = reactive(createItemScope(scope, item, index, items));
 
             node.removeAttribute("data-sprout-clone");
             scopeMap.set(node, itemScope);
@@ -1744,9 +1816,10 @@
       trackNodeEffect(host, runner);
     }
 
-    function createItemScope(parentScope, item, index) {
+    function createItemScope(parentScope, item, index, items = null) {
       const itemScope = { item, index };
 
+      Object.defineProperty(itemScope, LIST_SOURCE, { value: items, writable: true });
       Object.setPrototypeOf(itemScope, parentScope);
 
       return itemScope;
@@ -1783,13 +1856,20 @@
       return /^(?:javascript|vbscript):/i.test(stripUrlNoise(value));
     }
 
+    function isUnsafeUrl(value) {
+      const url = stripUrlNoise(value);
+
+      // data: is only allowed for images; data:text/html etc. can carry script.
+      return isScriptUrl(url) || (/^data:/i.test(url) && !/^data:image\//i.test(url));
+    }
+
     function setAttribute(el, name, value) {
       if (value === false || value == null) {
         el.removeAttribute(name);
         return;
       }
 
-      if (name.startsWith("on") || name === "srcdoc" || (URL_ATTRIBUTES.has(name) && isScriptUrl(value))) {
+      if (name.startsWith("on") || name === "srcdoc" || (URL_ATTRIBUTES.has(name) && isUnsafeUrl(value))) {
         console.warn(`Sprout: refused to set "${name}" from a binding.`);
         return;
       }
@@ -1832,11 +1912,24 @@
         el.checked = Boolean(value);
       } else if (el.type === "radio") {
         el.checked = el.value === String(value);
+      } else if (el.multiple) {
+        const selected = new Set(Array.from(value ?? [], String));
+
+        for (const option of el.options) option.selected = selected.has(option.value);
       } else {
         const next = value == null ? "" : String(value);
 
         if (el.value !== next) el.value = next;
       }
+    }
+
+    function modelMatches(el, value) {
+      if (el.type === "checkbox") return el.checked === Boolean(value);
+      // An unchecked radio says nothing about state; the checked one in the group does.
+      if (el.type === "radio") return !el.checked || el.value === String(value);
+      if (el.multiple) return readModelValue(el).join("\u0000") === Array.from(value ?? [], String).join("\u0000");
+
+      return el.value === (value == null ? "" : String(value));
     }
 
     function isModelControl(el) {
@@ -1858,11 +1951,22 @@
     }
 
     function readModelValue(el) {
-      return el.type === "checkbox" ? el.checked : el.value;
+      if (el.type === "checkbox") return el.checked;
+      if (el.type === "number" || el.type === "range") return el.value === "" ? null : el.valueAsNumber;
+      if (el.multiple) return [...el.selectedOptions].map(option => option.value);
+
+      return el.value;
     }
 
     /**
-     * Qwik-style lazy event delegation
+     * Lazy event delegation
+     *
+     * Capture phase (framework work): activate pending roots and sync form models,
+     * so page code can't accidentally leave state stale.
+     * Bubble phase (author handlers): run bind:<event> handlers from the target
+     * outwards, like native listeners, so stopPropagation() behaves as expected.
+     * Non-bubbling events (focus, blur, mouseenter...) only reach the document in the
+     * capture phase, so their handlers run there.
      */
 
     function registerDelegatedEvent(eventName) {
@@ -1871,42 +1975,21 @@
       delegatedEvents.add(eventName);
 
       const attrName = `bind:${eventName}`;
-      const selector = `[${CSS.escape(attrName)}]`;
 
-      // Capture phase so non-bubbling events (focus, blur, mouseenter) reach the document too.
-      document.addEventListener(eventName, event => handleDelegatedEvent(event, eventName, attrName, selector), true);
+      document.addEventListener(eventName, event => handleCapture(event, eventName, attrName), true);
+      document.addEventListener(eventName, event => {
+        if (event.bubbles) dispatchHandlers(event, eventName, attrName);
+      });
     }
 
-    function findHandlerTarget(event, attrName, selector) {
-      const origin = event.target;
-
-      if (!event.bubbles) {
-        return origin.matches(selector) && !isModelAttribute(origin, attrName) ? origin : null;
-      }
-
-      let target = origin.closest(selector);
-
-      while (target && isModelAttribute(target, attrName)) {
-        target = target.parentElement?.closest(selector) ?? null;
-      }
-
-      return target;
-    }
-
-    function handleDelegatedEvent(event, eventName, attrName, selector) {
+    function handleCapture(event, eventName, attrName) {
       if (!(event.target instanceof Element)) return;
 
-      const modelTarget = findModelTarget(event.target);
-
-      resumingModelTarget = modelTarget;
-
-      try {
-        for (let root = event.target.closest("[data\\:]"); root; root = root.parentElement?.closest("[data\\:]") ?? null) {
-          if (pendingRoots.has(root)) resume(root);
-        }
-      } finally {
-        resumingModelTarget = null;
+      for (let root = event.target.closest("[data\\:]"); root; root = root.parentElement?.closest("[data\\:]") ?? null) {
+        if (pendingRoots.has(root)) resume(root);
       }
+
+      const modelTarget = findModelTarget(event.target);
 
       if (modelTarget && (eventName === "input" || eventName === "change")) {
         try {
@@ -1916,28 +1999,64 @@
         }
       }
 
-      const target = findHandlerTarget(event, attrName, selector);
+      if (!event.bubbles) dispatchHandlers(event, eventName, attrName);
+    }
 
-      if (!target) return;
+    function dispatchHandlers(event, eventName, attrName) {
+      const path = event.bubbles ? event.composedPath() : [event.target];
+      const targets = path.filter(node =>
+        node instanceof Element && node.hasAttribute(attrName) && !isModelAttribute(node, attrName)
+      );
 
+      for (const target of targets) {
+        // Set by event.stopPropagation() inside an earlier handler.
+        if (event.cancelBubble) break;
+
+        runHandler(event, eventName, attrName, target);
+      }
+    }
+
+    function runHandler(event, eventName, attrName, target) {
       let scope = null;
 
       try {
         scope = closestScope(target);
 
-        const result = evaluate(target.getAttribute(attrName), scope, { $event: event });
+        const expression = target.getAttribute(attrName);
+        const result = evaluate(expression, scope, { $event: event });
 
         if (typeof result === "function") {
+          if (!isTrustedHandler(target, expression)) {
+            console.warn(`Sprout: refused to run "${expression}" from tool output; only registered actions can handle events.`);
+            return;
+          }
+
           const returnValue = result.call(scope, event);
 
           if (returnValue && typeof returnValue.then === "function") {
-            handleAsyncResult(scope, returnValue);
+            handleAsyncResult(rootScopeOf(target) ?? scope, returnValue);
           }
         }
       } catch (error) {
         if (scope && "error" in scope) scope.error = error;
         console.error(`Sprout: error handling "${eventName}".`, error);
       }
+    }
+
+    // Tool state is JSON, so the only functions it can reach are its registered actions
+    // (single identifiers) and built-ins such as items.push, which must never run.
+    function isTrustedHandler(target, expression) {
+      const tool = toolRoots.get(target.closest("[data\\:]"));
+
+      return !tool || hasOwn(tool.actions, expression.trim());
+    }
+
+    // pending/data/error live on the component's root data, so async bookkeeping
+    // must be shared by every list row of that component.
+    function rootScopeOf(el) {
+      const root = el.closest("[data\\:]");
+
+      return root ? scopeMap.get(root) ?? null : null;
     }
 
     function handleAsyncResult(scope, promise) {
@@ -2009,6 +2128,15 @@
     }
 
     function setValue(expression, scope, value) {
+      const raw = toRaw(scope);
+      const items = raw[LIST_SOURCE];
+
+      // `item` is a row-local alias; write primitive list rows back into the source array.
+      if (expression.trim() === "item" && hasOwn(raw, LIST_SOURCE) && proxyToRaw.has(items)) {
+        items[scope.index] = value;
+        return;
+      }
+
       const fn = cachedFunction(setValueCache, expression, () => Function(
         "scope",
         "value",
@@ -2091,6 +2219,12 @@
       return head === "item" || head === "index" || hasOwn(state, head) || actionNames.includes(head);
     }
 
+    function isClobberingName(value) {
+      // Named elements become window/document properties; block names that shadow
+      // existing ones or collide with ids already on the page.
+      return value in window || value in document || document.getElementById(value) !== null;
+    }
+
     function sanitizeToolMarkup(html, actions) {
       const doc = new DOMParser().parseFromString(html, "text/html");
       const states = new Map();
@@ -2129,7 +2263,8 @@
             name.startsWith("on") ||
             name === "style" ||
             name === "srcdoc" ||
-            (URL_ATTRIBUTES.has(name) && /^(?:javascript|vbscript|data):/i.test(stripUrlNoise(attr.value)))
+            (URL_ATTRIBUTES.has(name) && /^(?:javascript|vbscript|data):/i.test(stripUrlNoise(attr.value))) ||
+            ((name === "id" || name === "name") && isClobberingName(attr.value))
           ) {
             el.removeAttribute(attr.name);
           }
@@ -2376,8 +2511,13 @@
   error: null,
   async summon() {
     this.status = 'loading';
-    await Sprout.invoke('greeting-card', { name: this.name }, document.getElementById('invoke-slot'));
-    this.status = 'done';
+    try {
+      await Sprout.invoke('greeting-card', { name: this.name }, document.getElementById('invoke-slot'));
+      this.status = 'done';
+    } catch (error) {
+      this.status = 'idle';
+      throw error;
+    }
   }
 }">
   <input bind:value="name" placeholder="Type a name" />
